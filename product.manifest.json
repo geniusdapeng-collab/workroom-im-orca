@@ -1,0 +1,26 @@
+{
+  "schemaVersion": "workloom.product/v1",
+  "productId": "workroom-im-orca",
+  "role": "base",
+  "displayName": "Workroom IM ORCA",
+  "packageName": "workloom-im",
+  "repository": "geniusdapeng-collab/workroom-im-orca",
+  "defaultBundle": "ai-pm",
+  "demoWorkspaceSlug": "ai-pm-demo",
+  "demoMemberNo": "MEM-001",
+  "release": {
+    "appId": "com.workroom.im.orca",
+    "channel": "stable",
+    "artifactPrefix": "Workroom IM ORCA",
+    "workflow": ".github/workflows/desktop-production-release.yml",
+    "website": "apps/site"
+  },
+  "desktop": {
+    "portOffset": 500
+  },
+  "clients": {
+    "bPc": { "enabled": true, "entry": "apps/web" },
+    "bMobile": { "enabled": true, "entry": "apps/webb" },
+    "cMobile": { "enabled": true, "entry": "apps/webc" }
+  }
+}

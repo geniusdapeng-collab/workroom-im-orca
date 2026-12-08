@@ -1,0 +1,230 @@
+{
+  "version": 5,
+  "description": "WorkLoom IM 基座同步的子仓订阅清单——父仓 push 模式按本清单逐仓同步；共享 UI 与三端客户端基座作为同一稳定版本按 uiRolloutWaveOrder 分波升级。新仓由 adopt.sh --new-industry 接入 latest stable 后追加。pathPrefix 用于仓内子目录形态（如 workroom-tiger 的前端在 governance/ 下）。extraExclude 为仓级追加排除（该仓的行业化文件，全局 scope 无法表达的按仓差异）。isolatedRepos 为『隔离副本』登记：既不接收基座下发，也不向基座回流；舰队扫描、纳管与 fanout 一律跳过（恢复同步必须由产品所有者重新下令 + 任务卡）。",
+  "baseRepo": "workloom-ai/workloom-im",
+  "isolatedRepos": [
+    {
+      "repo": "workloom-ai/workloom-growthtest",
+      "displayName": "AI超增长（实验版）",
+      "productId": "workloom-ai-growth",
+      "lane": "isolated",
+      "syncPolicy": "none-in-none-out",
+      "copiedFrom": "workloom-ai/WorkLoom-growth@a6dc89a",
+      "isolatedSince": "2026-09-21",
+      "declaredBy": "product-owner",
+      "declaredAt": "2026-09-22",
+      "note": "酒店获客复合系统的激进改造实验副本（完整复制自 WorkLoom-growth@a6dc89a；已做『基座去审批化』等与基座不变量冲突的改造）。基座内容暂不下发本仓、本仓内容不回流基座；解除隔离必须由产品所有者明确指令并另开纳管任务卡。"
+    },
+    {
+      "repo": "workloom-ai/workloom-growthmatrix",
+      "displayName": "骇客帝国（实验版）",
+      "productId": "workloom-ai-growth",
+      "lane": "isolated",
+      "syncPolicy": "none-in-none-out",
+      "copiedFrom": "workloom-ai/WorkLoom-growth@a6dc89a",
+      "isolatedSince": "2026-09-21",
+      "declaredBy": "product-owner",
+      "declaredAt": "2026-09-22",
+      "note": "酒店获客复合系统的激进改造实验副本（完整复制自 WorkLoom-growth@a6dc89a；已在视频链路 / 后期调色方向分叉）。基座内容暂不下发本仓、本仓内容不回流基座；解除隔离必须由产品所有者明确指令并另开纳管任务卡。"
+    }
+  ],
+  "uiRolloutWaveOrder": [
+    "W1",
+    "W2",
+    "W3A",
+    "W3B",
+    "W4",
+    "W5"
+  ],
+  "children": [
+    {
+      "repo": "workloom-ai/workroom-fox",
+      "pathPrefix": "",
+      "uiRolloutWave": "W5",
+      "note": "试验田（其基座演进不回流）",
+      "extraExclude": [],
+      "lane": "experiment",
+      "experimentNote": "狐狸先生试验田：3D 数字职场/汇报舞台与实景商业游戏（M2-a）等深度游戏化定制，不属于基座能力，禁止下发覆盖，也不得回流基座（需先抽象提案）。",
+      "experimentPaths": [
+        "apps/web/src/campaign/**",
+        "apps/web/src/components/fox-campaign/**",
+        "apps/web/src/pages/p0/P0.tsx",
+        "docs/fox-business-game-plan.md"
+      ],
+      "industryExtensionPaths": [
+        "apps/*/src/campaign/**",
+        "apps/*/src/components/fox-campaign/**",
+        "apps/*/src/pages/p0/**",
+        "apps/*/src/voice/**"
+      ],
+      "rolloutPauseNote": "2026-09-23 暂停 0.1.8 起波次：fox 实验路径声明（pages/p0/** 等）覆盖基座受管文件，与 client-foundation「快照不得占用行业扩展路径」契约结构性冲突（0.1.8 rollout 实测 UPGRADE_PR_FAILED：pages/p0/Floor.tsx），与 WorkLoom-growth 同型，需协议层决策「实验车道受管文件分叉容差」后恢复；暂停期间基座根级资产照常 base-sync。",
+      "rolloutResumeNote": "2026-09-27 恢复波次（W5）：协议 §10.3 落地「实验车道受管文件分叉容差」——稳定快照或旧 state 占用本仓声明的 industryExtensionPaths 时，不再 fail closed，而是把这些路径从受管集合退管（记入 state.retiredManagedForks）并原样保留本仓版本；非实验车道保持严格模式。"
+    },
+    {
+      "repo": "workloom-ai/workloom-hotel",
+      "pathPrefix": "",
+      "uiRolloutWave": "W2",
+      "note": "酒店行业版",
+      "extraExclude": []
+    },
+    {
+      "repo": "workloom-ai/hyperreality-system",
+      "pathPrefix": "",
+      "uiRolloutWave": "W3A",
+      "note": "AI 视频社媒营销",
+      "extraExclude": []
+    },
+    {
+      "repo": "workloom-ai/workloom",
+      "pathPrefix": "",
+      "uiRolloutWave": "W3B",
+      "note": "获客增长系统（2026-09-30 起代码基线 = WorkLoom-growth@2edea37，产品身份自有；产品分叉仓，客户端受管文件按仓级扩展路径自持）",
+      "extraExclude": [],
+      "industryExtensionPaths": [
+        "apps/*/src/App.tsx",
+        "apps/*/src/audio/**",
+        "apps/*/src/components/AgentAvatar.tsx",
+        "apps/*/src/components/Floor3D.tsx",
+        "apps/*/src/components/MateWelcome.tsx",
+        "apps/*/src/components/SimBanner.tsx",
+        "apps/*/src/components/SkillDistBanner.tsx",
+        "apps/*/src/components/Stage3D.tsx",
+        "apps/*/src/components/ValueCounters.tsx",
+        "apps/*/src/components/WelcomeCeremony.tsx",
+        "apps/*/src/components/hud/**",
+        "apps/*/src/components/loomball/**",
+        "apps/*/src/components/loommate/**",
+        "apps/*/src/components/mate-guide/**",
+        "apps/*/src/components/star-ring/**",
+        "apps/*/src/components/welcomeScripts.ts",
+        "apps/*/src/lib/**",
+        "apps/*/src/onboarding/**",
+        "apps/*/src/pages/**",
+        "apps/*/src/shell/**",
+        "apps/*/src/vendor/**",
+        "apps/*/src/voice/**",
+        "apps/*/vitest.config.ts",
+        "apps/*/vite.config.ts"
+      ],
+      "tolerateExtensionSnapshotOverlap": true,
+      "rolloutResumeNote": "2026-09-30 解除挂起（恢复 W3B）：前置条件①「仓级扩展路径全链路」已落地（T-2026-0930-0003，本会话 follow-up 补齐 adoptBaseClientPaths）。本仓 24 条产品分叉路径由本仓自持（rollout 退管并记入 state.retiredManagedForks）；三端 apps/*/package.json 与文案代差的 apps/webb/src/Auth.tsx 显式声明为「采纳基座版」，保证 @workloom/ui 版本与 lock 完整性仍走基座通道。实测升级计划 ready=true：退管 71 条、更新 5 文件（三端 package.json、webb/Auth.tsx、web/main.tsx）+ 新建 styles/subtitle.css。",
+      "adoptBaseClientPaths": [
+        "apps/*/package.json",
+        "apps/webb/src/Auth.tsx"
+      ]
+    },
+    {
+      "repo": "workloom-ai/panda-cineforge",
+      "pathPrefix": "",
+      "uiRolloutWave": "W4",
+      "note": "自主经营电商（service 层与测试已电商化改写）",
+      "extraExclude": [
+        "apps/server/src/service/contract.test.ts",
+        "apps/server/src/service/dialog.test.ts",
+        "apps/server/src/service/e2e.test.ts",
+        "packages/base/im-channels/im-channels.test.ts",
+        "packages/base/model-router/model-router.test.ts",
+        "packages/base/review-console/approvals.test.ts",
+        "packages/base/service-ticket/scenarios.test.ts",
+        "packages/base/service-ticket/service-ticket.test.ts",
+        "packages/base/tenancy/tenancy.test.ts",
+        "packages/base/workdata/atomicity.test.ts",
+        "packages/base/workdata/memory.test.ts",
+        "packages/base/workdata/recall.test.ts",
+        "packages/base/workdata/security-audit.test.ts",
+        "packages/base/workdata/workdata.test.ts",
+        "packages/shared/src/event-schema.test.ts",
+        "scripts/agent-tour.sh",
+        "scripts/e2e-service-c.mjs",
+        "scripts/release-gate.ts"
+      ]
+    },
+    {
+      "repo": "workloom-ai/workroom-tiger",
+      "pathPrefix": "governance/",
+      "uiRolloutWave": "W5",
+      "note": "AI 股票交易（前端在 governance/ 子目录）",
+      "extraExclude": [
+        "apps/server/src/service/contract.test.ts",
+        "apps/server/src/service/dialog.test.ts",
+        "apps/server/src/service/e2e.test.ts"
+      ]
+    },
+    {
+      "repo": "workloom-ai/workroom-eagle",
+      "pathPrefix": "",
+      "uiRolloutWave": "W1",
+      "note": "鹰眼 AI 咨询",
+      "extraExclude": []
+    },
+    {
+      "repo": "workloom-ai/workroom-andromeda",
+      "pathPrefix": "",
+      "uiRolloutWave": "W1",
+      "note": "仙女座运营运维系统（平台一方自用系统：platform-ops/ 一方工程能力，extraExclude+pollutionGuard 双护栏，永不同步他仓）",
+      "extraExclude": [
+        "platform-ops/**"
+      ]
+    },
+    {
+      "repo": "workloom-ai/WorkLoom-growth",
+      "pathPrefix": "",
+      "uiRolloutWave": "W3B",
+      "note": "获客增长新仓（与 workloom 同 productId，2026-09-18 由舰队扫描纳入；实验车道，仓级扩展路径自持）",
+      "extraExclude": [],
+      "lane": "experiment",
+      "experimentNote": "获客增长实验仓：在共享壳（hud/star-ring/Floor3D/P0 等）上做游戏化经营定制，属实验语义，不下发覆盖、不回流基座。；2026-09-20 增补：该仓在共享客户端壳内做获客游戏化定制（App 壳、页面 p1/p2/p21/p26/p3/p5/p6/p8、accounts/dev 页、voice 语音层、loommate 数字人、Stage3D/WelcomeCeremony/MateWelcome/SkillDistBanner、display 渲染工具与三端 manifest），这些路径登记为仓级扩展白名单：UI 波次不再判分叉、也不覆盖；其余受管文件照常随 ui-v* 稳定波次升级。",
+      "experimentPaths": [
+        "apps/web/src/components/hud/**",
+        "apps/web/src/components/star-ring/**",
+        "apps/web/src/pages/p0/**"
+      ],
+      "industryExtensionPaths": [
+        "apps/*/src/audio/**",
+        "apps/*/src/components/AgentAvatar.tsx",
+        "apps/*/src/components/Floor3D.tsx",
+        "apps/*/src/components/SimBanner.tsx",
+        "apps/*/src/components/ValueCounters.tsx",
+        "apps/*/src/components/hud/**",
+        "apps/*/src/components/loomball/**",
+        "apps/*/src/components/mate-guide/**",
+        "apps/*/src/components/star-ring/**",
+        "apps/*/src/components/welcomeScripts.ts",
+        "apps/*/src/lib/**",
+        "apps/*/src/onboarding/**",
+        "apps/*/src/pages/**",
+        "apps/*/src/pages/p0/**",
+        "apps/*/src/shell/**",
+        "apps/*/vite.config.ts",
+        "apps/*/vitest.config.ts",
+        "apps/web/src/App.tsx",
+        "apps/web/src/components/MateWelcome.tsx",
+        "apps/web/src/components/SkillDistBanner.tsx",
+        "apps/web/src/components/Stage3D.tsx",
+        "apps/web/src/components/WelcomeCeremony.tsx",
+        "apps/web/src/components/loommate/**",
+        "apps/web/src/lib/display.test.ts",
+        "apps/web/src/lib/display.ts",
+        "apps/web/src/pages/accounts/**",
+        "apps/web/src/pages/dev/**",
+        "apps/web/src/pages/p1/**",
+        "apps/web/src/pages/p2/**",
+        "apps/web/src/pages/p21/**",
+        "apps/web/src/pages/p26/**",
+        "apps/web/src/pages/p3/**",
+        "apps/web/src/pages/p5/**",
+        "apps/web/src/pages/p6/**",
+        "apps/web/src/pages/p8/**",
+        "apps/web/src/shell/IndustryRoutes.test.tsx",
+        "apps/web/src/voice/**",
+        "apps/webb/src/App.tsx",
+        "apps/webb/src/Auth.tsx"
+      ],
+      "rolloutResumeNote": "2026-09-30 解除挂起（恢复 W3B）：协议 §10.3「实验车道受管文件分叉容差」已落地，本仓 lane=experiment 默认开启；本会话把 industryExtensionPaths 由 23 条补齐到 39 条（2026-09-20 之后长出的 lib/audio/loomball/mate-guide/onboarding/pages/shell/vite|vitest 配置等），并显式声明 apps/*/package.json 为「采纳基座版」。实测升级计划 ready=true：退管 71 条、更新 4 文件 + 新建 styles/subtitle.css。",
+      "adoptBaseClientPaths": [
+        "apps/*/package.json"
+      ],
+      "tolerateExtensionSnapshotOverlap": true
+    }
+  ]
+}

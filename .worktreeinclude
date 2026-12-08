@@ -1,0 +1,2 @@
+# Create fresh local configuration from .env.example when needed.
+# Database state, authentication files and application profiles are worktree-local.
