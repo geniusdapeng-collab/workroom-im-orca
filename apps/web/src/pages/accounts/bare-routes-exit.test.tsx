@@ -1,6 +1,6 @@
 import { renderToStaticMarkup } from "react-dom/server";
 import { MemoryRouter } from "react-router";
-import { describe, expect, it } from "vitest";
+import { afterEach, describe, expect, it, vi } from "vitest";
 import { readFileSync } from "node:fs";
 import InviteAccept from "./InviteAccept";
 import Login from "./Login";
@@ -10,13 +10,22 @@ import Login from "./Login";
  * 台账《STATE-UI-CLOSE-AFFORDANCE》：打开后只能靠浏览器后退的页面按未完成处理。
  */
 describe("bare 路由页面的可见出口", () => {
-  it("登录页提供返回经营首页的可见出口（游客浮标直达路径）", () => {
+  afterEach(() => vi.unstubAllEnvs());
+  it("隔离夹具登录页保留返回经营首页的可见出口", () => {
+    vi.stubEnv("VITE_WORKLOOM_TEST_FIXTURES", "1");
     const html = renderToStaticMarkup(
       <MemoryRouter initialEntries={["/login"]}>
         <Login />
       </MemoryRouter>,
     );
     expect(html).toContain("返回经营首页");
+  });
+
+  it("正式登录页提供开通和邀请码入口，避免返回未登录工作区", () => {
+    const html = renderToStaticMarkup(<MemoryRouter initialEntries={["/login"]}><Login /></MemoryRouter>);
+    expect(html).toContain("注册开通");
+    expect(html).toContain("接受成员邀请");
+    expect(html).not.toContain("返回经营首页");
   });
 
   it("邀请接受页除登录入口外提供返回应用出口", () => {

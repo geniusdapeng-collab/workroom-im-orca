@@ -1,5 +1,5 @@
 // @vitest-environment jsdom
-import { beforeEach, describe, expect, it, vi } from "vitest";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 const fakeTrpc = vi.hoisted(() => ({
   access: { me: { query: vi.fn() } },
@@ -25,13 +25,23 @@ async function loadSessionModule() {
 }
 
 beforeEach(() => {
+  vi.stubEnv("VITE_WORKLOOM_TEST_FIXTURES", "1");
   localStorage.clear();
   fakeTrpc.access.me.query.mockReset();
   fakeTrpc.accounts.auth.guestEnter.mutate.mockReset();
   fakeTrpc.auth.loginAs.mutate.mockReset();
 });
 
+afterEach(() => vi.unstubAllEnvs());
+
 describe("PC 身份切换竞态", () => {
+  it("正式页面未登录时不发游客会话请求", async () => {
+    vi.stubEnv("VITE_WORKLOOM_TEST_FIXTURES", "0");
+    const session = await loadSessionModule();
+    await session.ensureGuestSession();
+    expect(fakeTrpc.accounts.auth.guestEnter.mutate).not.toHaveBeenCalled();
+  });
+
   it("旧令牌校验迟到失败时保留并发写入的新正式令牌", async () => {
     const session = await loadSessionModule();
     const validation = deferred<never>();
@@ -92,8 +102,8 @@ describe("PC 身份切换竞态", () => {
 
   it("正式令牌写入会清除既有游客标记", async () => {
     const session = await loadSessionModule();
-    localStorage.setItem("workloom:workloom-im:b-pc:access-token", "mock-guest-token");
-    localStorage.setItem("workloom:workloom-im:b-pc:guest", "1");
+    localStorage.setItem("workloom:workroom-im-orca:b-pc:access-token", "mock-guest-token");
+    localStorage.setItem("workloom:workroom-im-orca:b-pc:guest", "1");
     fakeTrpc.auth.loginAs.mutate.mockResolvedValueOnce({ token: "mock-formal-token" });
 
     await session.ensureDemoLogin("MEM-001");
