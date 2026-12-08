@@ -2,11 +2,21 @@ import { describe, expect, it } from "vitest";
 import { resolveServiceFrontPublication } from "./service-front-publication.js";
 
 describe("C 端发布事实", () => {
-  it("本机内置客户端只标为预览，且不生成会误导手机的回环地址二维码", () => {
+  it("默认预览地址可定位，但未配置身份时不开放匿名入口", () => {
     const result = resolveServiceFrontPublication({
       workspaceId: "ws-1",
       bundledClientAvailable: true,
       env: { NODE_ENV: "development", SERVER_PORT: "8787", SERVICE_C_WORKSPACE_ID: "ws-1" },
+    });
+    expect(result).toMatchObject({ urlSource: "bundled-preview", overall: "blocked", qrAvailable: false });
+    expect(result.channels.find((channel) => channel.key === "h5")?.status).toBe("blocked");
+  });
+
+  it("本机显式启用测试身份时只标预览，且不生成回环地址二维码", () => {
+    const result = resolveServiceFrontPublication({
+      workspaceId: "ws-1",
+      bundledClientAvailable: true,
+      env: { NODE_ENV: "development", SERVER_PORT: "8787", SERVICE_C_WORKSPACE_ID: "ws-1", SERVICE_C_DEMO_AUTH: "true" },
     });
     expect(result).toMatchObject({
       url: "http://127.0.0.1:8787/app/c/",
